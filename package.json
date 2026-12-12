@@ -1,0 +1,16 @@
+{
+  "name": "omar-profiles",
+  "version": "8.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Omar | عُمَر — bilingual personal portfolio, project showcase, and search presentation refresh.",
+  "scripts": {
+    "check:js": "node scripts/quality/check-js.mjs",
+    "check:links": "node scripts/quality/check-local-links.mjs",
+    "test": "node --test",
+    "check": "npm run check:js && npm run check:links && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
