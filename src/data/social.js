@@ -6,7 +6,7 @@ export const socialLinks = [
   { id: 'instagram', name: 'Instagram', handle: 'omar.a.z3', url: 'https://www.instagram.com/omar.a.z3', icon: `${SOCIAL_ICON_ROOT}/instagram.svg` },
   { id: 'snapchat', name: 'Snapchat', handle: 'omar-gdmi', url: 'https://www.snapchat.com/add/omar-gdmi', icon: `${SOCIAL_ICON_ROOT}/snapchat.svg` },
   { id: 'github', name: 'GitHub', handle: 'Omar-i9', url: 'https://github.com/Omar-i9', icon: `${SOCIAL_ICON_ROOT}/github.svg` },
-  { id: 'tiktok', name: 'TikTok', handle: 'gdmii_33', url: 'https://www.tiktok.com/@gdmii_33', icon: `${SOCIAL_ICON_ROOT}/tiktok.svg` },
+  { id: 'tiktok', name: 'TikTok', handle: 'gdmiiii', url: 'https://www.tiktok.com/@gdmiiii', icon: `${SOCIAL_ICON_ROOT}/tiktok.svg` },
   { id: 'discord', name: 'Discord', handle: 'gdmi_3', copy: 'gdmi_3', icon: `${SOCIAL_ICON_ROOT}/discord.svg` },
   { id: 'facebook', name: 'Facebook', handle: '3mar.a.z3', url: 'https://www.facebook.com/3mar.a.z3', icon: `${SOCIAL_ICON_ROOT}/facebook.svg` },
   { id: 'chess', name: 'Chess.com', handle: 'omar-g4', url: 'https://www.chess.com/member/omar-g4', icon: `${SOCIAL_ICON_ROOT}/chessdotcom.svg` },
