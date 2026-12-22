@@ -33,7 +33,7 @@ export function initSharing() {
   const shareData = () => ({
     title: 'Omarr',
     text: document.documentElement.lang === 'ar'
-      ? 'مساحتي الشخصية وحساباتي ومشاريعي.'
+      ? 'الحسابات والمشاريع الخاصة.'
       : 'My personal space, accounts, and projects.',
     url: window.location.href
   });
