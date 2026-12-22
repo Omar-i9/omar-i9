@@ -13,11 +13,8 @@ export const socialLinks = [
   { id: 'steam', name: 'Steam', handle: 'omar_gg33', url: 'https://steamcommunity.com/id/omar_gg33/', icon: `${SOCIAL_ICON_ROOT}/steam.svg` },
   { id: 'spotify', name: 'Spotify', handle: 'Omar', url: 'https://open.spotify.com/user/31zq4egkwu5qt6armgjuvey2tgga', icon: `${SOCIAL_ICON_ROOT}/spotify.svg` },
   { id: 'rockstar', name: 'Rockstar Games', handle: 'Omar-G4', url: 'https://socialclub.rockstargames.com/member/Omar-G4/games', icon: `${SOCIAL_ICON_ROOT}/rockstar-games.svg` },
-  { id: 'itch', name: 'itch.io', handle: 'Omar', url: 'https://omar-gx4.itch.io/', icon: `${SOCIAL_ICON_ROOT}/itch.svg` },
   { id: 'linkedin', name: 'LinkedIn', handle: 'omar-abuzeineh-235877439', url: 'https://www.linkedin.com/in/omar-abuzeineh-235877439/', icon: `${SOCIAL_ICON_ROOT}/linkedin.svg` },
-  { id: 'nexusmods', name: 'Nexus Mods', handle: 'gdmi33', url: 'https://www.nexusmods.com/profile/gdmi33', icon: `${SOCIAL_ICON_ROOT}/NexusMods.svg` },
   { id: 'pinterest', name: 'Pinterest', handle: 'gdmi33', url: 'https://de.pinterest.com/omargdmi/', icon: `${SOCIAL_ICON_ROOT}/Pinterest.svg` },
-  { id: 'twitch', name: 'Twitch', handle: 'omar_gdmi', url: 'https://www.twitch.tv/gdmi3', icon: `${SOCIAL_ICON_ROOT}/twitch.svg` }
 ];
 
 // Gaming IDs are retained from the same source repository as copyable identifiers.
