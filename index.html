@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070d" />
+    <meta name="color-scheme" content="dark" />
+    <title>Omarr</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+    <link rel="stylesheet" href="./styles/index.css" />
+  </head>
+  <body data-scene="identity">
+    <div class="scroll-filament" aria-hidden="true"><span id="scrollBar"></span></div>
+
+    <!-- Ambient Living Aurora + REAR Snow Layer -->
+    <div class="ambient" aria-hidden="true">
+      <img class="aurora-image" src="./assets/images/aurora-background.webp" alt="" fetchpriority="high" />
+      <div class="aurora-ribbons"><span></span><span></span><span></span></div>
+      <div class="aurora-wash"></div>
+      <canvas class="aurora-snow-back" id="auroraSnowBack"></canvas>
+      <div class="aurora-pointer"></div>
+      <div class="ambient-vignette"></div>
+    </div>
+
+    <!-- Floating Utility Cluster (Language & Share) -->
+    <div class="utility-cluster" aria-label="أدوات الموقع">
+      <button class="utility-button" id="languageToggle" type="button" aria-label="Switch language">
+        <span class="language-toggle__ar">ع</span>
+        <span class="language-toggle__divider"></span>
+        <span class="language-toggle__en">EN</span>
+      </button>
+      <button class="utility-button utility-icon-btn" id="shareButton" type="button" aria-label="مشاركة الموقع">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Vertical Scene Rail -->
+    <nav class="scene-rail" id="sceneRail" aria-label="التنقل بين المشاهد">
+      <button class="rail-dot is-active" data-target="identity" type="button" aria-label="الهوية">
+        <span class="rail-tooltip" data-i18n="railIdentity">الهوية</span>
+      </button>
+      <button class="rail-dot" data-target="social" type="button" aria-label="الحسابات">
+        <span class="rail-tooltip" data-i18n="railSocial">الحسابات</span>
+      </button>
+      <button class="rail-dot" data-target="gaming" type="button" aria-label="الألعاب">
+        <span class="rail-tooltip" data-i18n="railGaming">الألعاب</span>
+      </button>
+      <button class="rail-dot" data-target="projects" type="button" aria-label="المشاريع">
+        <span class="rail-tooltip" data-i18n="railProjects">المشاريع</span>
+      </button>
+      <button class="rail-dot" data-target="contact" type="button" aria-label="تواصل">
+        <span class="rail-tooltip" data-i18n="railContact">تواصل</span>
+      </button>
+    </nav>
+
+    <main id="main" class="story">
+      <!-- Scene 1: Pure floating portrait + name ONLY (recentered blurred radars!) -->
+      <section class="scene hero-scene is-inview" id="identity" data-scene="identity" aria-labelledby="heroTitle">
+        <div class="page-container hero-layout">
+          <div class="identity-free" id="identityFree">
+            <div class="portrait-stage">
+              <div class="radar-pulse" aria-hidden="true"></div>
+              <div class="radar-ring radar-ring--inner" aria-hidden="true"></div>
+              <div class="radar-ring radar-ring--outer" aria-hidden="true"></div>
+              <div class="portrait-wrap">
+                <img class="portrait-image" id="portraitImage" src="https://avatars.githubusercontent.com/u/152491762?v=4" alt="Omarr profile photo" width="184" height="184" fetchpriority="high" />
+                <span class="portrait-fallback" id="portraitFallback" style="display:none;">O</span>
+              </div>
+            </div>
+            <h1 class="hero-name" id="heroTitle">Omarr</h1>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 2: Social Accounts -->
+      <section class="scene social-scene" id="social" data-scene="social" aria-labelledby="socialTitle">
+        <div class="page-container scene-inner">
+          <div class="scene-header morph-item" data-reveal>
+            <span class="scene-kicker">01 · CONNECT</span>
+            <h2 id="socialTitle" data-i18n="socialHeading">الحسابات</h2>
+          </div>
+          <div class="social-grid" id="socialGrid" aria-label="Social accounts"></div>
+        </div>
+      </section>
+
+      <!-- Scene 3: Gaming IDs -->
+      <section class="scene gaming-scene" id="gaming" data-scene="gaming" aria-labelledby="gamingTitle">
+        <div class="page-container scene-inner">
+          <div class="scene-header morph-item" data-reveal>
+            <span class="scene-kicker">02 · PLAY</span>
+            <h2 id="gamingTitle" data-i18n="gamingHeading">معرّفات الألعاب</h2>
+          </div>
+          <div class="gaming-grid" id="gamingGrid" aria-label="Gaming identifiers"></div>
+        </div>
+      </section>
+
+      <!-- Scene 4: Unconventional Projects Spotlight Stage -->
+      <section class="scene projects-scene" id="projects" data-scene="projects" aria-labelledby="projectsTitle">
+        <div class="page-container scene-inner">
+          <div class="scene-header morph-item" data-reveal>
+            <span class="scene-kicker">03 · PROJECTS</span>
+            <h2 id="projectsTitle" data-i18n="projectHeading">المشاريع</h2>
+          </div>
+          <div class="projects-stage" id="projectsStage"></div>
+        </div>
+      </section>
+
+      <!-- Scene 5: Contact -->
+      <section class="scene contact-scene" id="contact" data-scene="contact" aria-labelledby="contactTitle">
+        <div class="page-container contact-content">
+          <span class="scene-kicker morph-item" data-reveal style="margin-bottom:12px;">04 · REACH</span>
+          <h2 id="contactTitle" class="morph-item" data-i18n="contactHeading" data-reveal>كل الطرق تؤدي إلى روما</h2>
+          <p class="morph-item" data-i18n="contactDescription" data-reveal>سواء بدك تتواصل، تتعرف على شغلي، أو تتابع مشاريعي القادمة، كل الطرق متاحة.</p>
+          <footer class="site-footer morph-item" data-reveal>
+            <span data-i18n="footerLabel">تابعني</span>
+            <div class="footer-socials" id="footerSocials" aria-label="Main social links"></div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- Subtle FOREGROUND Snow Layer (crosses gently IN FRONT of cards!) -->
+    <canvas class="aurora-snow-front" id="auroraSnowFront" aria-hidden="true"></canvas>
+
+    <!-- Project Details Slide-Over Drawer -->
+    <div class="drawer-backdrop" id="projectBackdrop"></div>
+    <aside class="project-drawer" id="projectDrawer" aria-labelledby="drawerTitle" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <span class="scene-kicker" id="drawerKicker" style="font-size:9px;"></span>
+          <h3 id="drawerTitle" style="margin:2px 0 0;font-size:18px;"></h3>
+        </div>
+        <button class="dialog-close" id="closeDrawerBtn" type="button" style="position:static;" aria-label="إغلاق">×</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-hero">
+          <div class="drawer-hero-brand" id="drawerBrand"></div>
+          <p id="drawerIntro" style="margin:0;font-size:13px;line-height:1.8;color:var(--muted);"></p>
+        </div>
+        <div class="drawer-feature-grid" id="drawerFeatures"></div>
+      </div>
+      <div class="drawer-footer">
+        <a class="project-btn project-btn--primary" id="drawerVisitBtn" href="#" target="_blank" rel="noopener noreferrer" style="flex:1;"></a>
+        <button class="project-btn" id="drawerDoneBtn" type="button" data-i18n="close">إغلاق</button>
+      </div>
+    </aside>
+
+    <!-- Share Dialog -->
+    <dialog class="share-dialog" id="shareDialog" aria-labelledby="shareDialogTitle">
+      <div class="share-dialog__inner">
+        <button class="dialog-close" id="shareClose" type="button" aria-label="إغلاق">×</button>
+        <span class="share-dialog__mark">O</span>
+        <h2 id="shareDialogTitle" data-i18n="shareTitle">مشاركة Omarr</h2>
+        <p data-i18n="shareDescription">شارك رابط الحسابات والمشاريع الشخصية مباشرة.</p>
+        <div class="share-dialog__actions">
+          <button class="share-action share-action--primary" id="nativeShareButton" type="button" data-i18n="shareNative">مشاركة</button>
+          <button class="share-action" id="copyShareButton" type="button" data-i18n="shareCopy">نسخ الرابط</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
+    <!-- Classic local scripts load in dependency order; no bundler, package install, or server is required. -->
+    <script defer src="./data/social/social-links.js"></script>
+    <script defer src="./data/social/gaming-identifiers.js"></script>
+    <script defer src="./data/social/footer-socials.js"></script>
+    <script defer src="./data/social/index.js"></script>
+    <script defer src="./data/translations/ar.js"></script>
+    <script defer src="./data/translations/en.js"></script>
+    <script defer src="./data/translations/index.js"></script>
+    <script defer src="./data/projects/taamen.js"></script>
+    <script defer src="./data/projects/project-two.js"></script>
+    <script defer src="./data/projects/index.js"></script>
+
+    <script defer src="./features/feedback/toast.js"></script>
+    <script defer src="./features/feedback/clipboard.js"></script>
+    <script defer src="./features/feedback/card-spotlight.js"></script>
+    <script defer src="./features/feedback.js"></script>
+
+    <script defer src="./features/scenes/scroll-progress.js"></script>
+    <script defer src="./features/scenes/scene-focus.js"></script>
+    <script defer src="./features/scenes/scene-navigation.js"></script>
+    <script defer src="./features/scenes/pointer-tracking.js"></script>
+    <script defer src="./features/scenes/magnetic-profile.js"></script>
+    <script defer src="./features/scene-engine.js"></script>
+
+    <script defer src="./features/ambient/snow-particles.js"></script>
+    <script defer src="./features/ambient/wind-model.js"></script>
+    <script defer src="./features/ambient/snow-renderer.js"></script>
+    <script defer src="./features/snow-wind.js"></script>
+
+    <script defer src="./features/sharing/share-actions.js"></script>
+    <script defer src="./features/sharing.js"></script>
+
+    <script defer src="./components/project-drawer.js"></script>
+    <script defer src="./components/social-grid.js"></script>
+    <script defer src="./components/gaming-grid.js"></script>
+    <script defer src="./components/projects/showcase.js"></script>
+    <script defer src="./components/projects-grid.js"></script>
+
+    <script defer src="./app/language-controller.js"></script>
+    <script defer src="./app/profile-photo.js"></script>
+    <script defer src="./app/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+/* Ambient visual system entry point. Import order mirrors the original file. */
+@import './ambient/base.css';
+@import './ambient/ribbons.css';
+@import './ambient/pointer-vignette.css';
+@import './ambient/animations.css';

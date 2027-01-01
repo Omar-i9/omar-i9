@@ -1,0 +1,21 @@
+/* Floating Toast */
+.site-toast {
+  position: fixed;
+  z-index: 90;
+  right: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  max-width: min(88vw, 360px);
+  padding: 11px 18px;
+  border: 1px solid rgba(139, 220, 242, 0.35);
+  border-radius: 14px;
+  color: #eff7fd;
+  background: rgba(7, 15, 26, 0.94);
+  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.38), 0 0 22px rgba(139, 220, 242, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(50%, 14px);
+  transition: opacity 0.24s ease, transform 0.28s var(--ease-fluid);
+  font-size: 13px;
+  font-weight: 500;
+}
+.site-toast.is-visible { opacity: 1; transform: translate(50%, 0); }

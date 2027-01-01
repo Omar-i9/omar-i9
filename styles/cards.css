@@ -1,0 +1,4 @@
+/* Compatibility entry point: original sections in their original cascade order. */
+@import './cards/social-gaming.css';
+@import './cards/projects-showcase.css';
+@import './cards/contact-footer.css';

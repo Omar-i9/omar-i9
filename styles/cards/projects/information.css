@@ -1,0 +1,61 @@
+/* Editorial Content Column */
+.showcase-info {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.showcase-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 220, 242, 0.24);
+  background: rgba(139, 220, 242, 0.09);
+  color: #d8eef9;
+  font-size: 11px;
+}
+.project-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(139, 220, 242, 0.85);
+}
+.project-status--soon i {
+  background: var(--violet);
+  box-shadow: 0 0 10px rgba(166, 139, 233, 0.85);
+}
+.project-version {
+  color: rgba(191, 212, 229, 0.72);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  direction: ltr;
+}
+.showcase-info h3 {
+  margin: 0;
+  color: #f6faff;
+  font-size: clamp(28px, 4.2vw, 42px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.08;
+  text-align: start;
+}
+.showcase-pitch {
+  margin: 0;
+  color: #c2d0dc;
+  font-size: clamp(13.5px, 1.45vw, 15.5px);
+  line-height: 1.85;
+  max-width: 52ch;
+}
+

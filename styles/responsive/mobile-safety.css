@@ -1,0 +1,158 @@
+/* Mobile containment and compact controls. No desktop layout changes. */
+@media (max-width: 780px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  .story,
+  .scene,
+  .page-container,
+  .scene-inner,
+  .projects-stage,
+  .project-showcase,
+  .contact-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .page-container,
+  .scene-inner,
+  .showcase-info,
+  .showcase-actions,
+  .drawer-body,
+  .drawer-header,
+  .drawer-footer {
+    min-width: 0;
+  }
+
+  .project-switcher {
+    width: fit-content;
+    max-width: 100%;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .project-tab {
+    min-width: 0;
+    min-height: 32px;
+    gap: 6px;
+    padding: 6px 11px;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .showcase-actions {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .showcase-actions .project-btn,
+  .drawer-footer .project-btn {
+    min-width: 0;
+    min-height: 37px;
+    padding: 0 12px;
+    font-size: 11.5px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .capability-pills {
+    width: 100%;
+    max-width: 100%;
+    gap: 6px;
+  }
+
+  .cap-pill {
+    max-width: 100%;
+    min-height: 30px;
+    padding: 6px 10px;
+    font-size: 10.5px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .showcase-info h3,
+  .showcase-pitch,
+  .capability-caption,
+  .contact-content h2,
+  .contact-content > p,
+  .drawer-body,
+  .drawer-feature p {
+    overflow-wrap: anywhere;
+  }
+
+  .project-drawer {
+    width: 100%;
+    max-width: 500px;
+    max-width: 100vw;
+  }
+
+  .drawer-header,
+  .drawer-footer {
+    padding-inline: 16px;
+  }
+
+  .drawer-body {
+    padding: 16px;
+  }
+
+  .utility-cluster {
+    inset-inline-end: max(10px, env(safe-area-inset-right));
+    gap: 6px;
+  }
+
+  .utility-button {
+    min-width: 48px;
+    height: 34px;
+    padding-inline: 10px;
+  }
+
+  .utility-icon-btn {
+    width: 34px;
+    min-width: 34px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .project-showcase {
+    padding: 18px 12px;
+    gap: 16px;
+    border-radius: 22px;
+  }
+
+  .project-switcher {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .project-tab {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+
+  .showcase-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .showcase-actions .project-btn {
+    flex: 1 1 120px;
+    width: auto;
+  }
+
+  .drawer-footer {
+    flex-wrap: wrap;
+  }
+
+  .drawer-footer .project-btn {
+    flex: 1 1 0;
+  }
+}

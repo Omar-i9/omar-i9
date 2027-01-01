@@ -1,0 +1,35 @@
+/* Open-air Asymmetric Showcase Canvas */
+.project-showcase {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 42px);
+  border-radius: 30px;
+  border: 1px solid rgba(215, 234, 249, 0.14);
+  background: linear-gradient(140deg, rgba(13, 22, 36, 0.62), rgba(5, 10, 18, 0.56));
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 34px 96px rgba(0, 0, 0, 0.36), inset 0 1px rgba(255, 255, 255, 0.06);
+  transition: opacity 0.28s var(--ease-fluid), transform 0.3s var(--ease-fluid);
+}
+.project-showcase::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(139, 220, 242, 0.11), transparent 72%);
+  transition: opacity 0.3s ease;
+}
+.project-showcase:hover::before { opacity: 1; }
+.project-showcase.is-switching {
+  opacity: 0;
+  transform: translateY(10px) scale(0.985);
+}
+

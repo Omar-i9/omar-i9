@@ -1,0 +1,44 @@
+/* Top ultra-thin scroll progress filament */
+.scroll-filament {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.04);
+}
+.scroll-filament span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: right center;
+  transform: scaleX(var(--scroll-progress));
+  background: linear-gradient(90deg, var(--violet), var(--blue), var(--cyan));
+  box-shadow: 0 0 12px rgba(139, 220, 242, 0.55);
+  transition: transform 0.08s linear;
+}
+html[dir="ltr"] .scroll-filament span { transform-origin: left center; }
+
+/* Ambient Living Aurora + Rear Snow Layer */
+.ambient {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+  isolation: isolate;
+}
+.aurora-image {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 50%;
+  opacity: 0.9;
+  filter: saturate(1.34) contrast(1.04) brightness(0.96);
+  transform: scale(1.05);
+  animation: aurora-photo-drift 44s ease-in-out infinite alternate;
+}

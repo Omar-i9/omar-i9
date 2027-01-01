@@ -1,0 +1,63 @@
+/* Share Dialog */
+.share-dialog {
+  width: min(92vw, 370px);
+  padding: 0;
+  border: 1px solid rgba(195, 223, 242, 0.2);
+  border-radius: 24px;
+  color: #f0f6fb;
+  background: rgba(8, 15, 27, 0.96);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(24px);
+}
+.share-dialog::backdrop { background: rgba(1, 4, 10, 0.68); backdrop-filter: blur(7px); }
+.share-dialog__inner { position: relative; padding: 32px 26px 26px; text-align: center; }
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(221, 235, 248, 0.15);
+  border-radius: 10px;
+  color: #eaf2f9;
+  background: rgba(255, 255, 255, 0.055);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.share-dialog__mark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  place-items: center;
+  border: 1px solid rgba(166, 207, 239, 0.28);
+  border-radius: 16px;
+  color: #e9f6ff;
+  background: linear-gradient(145deg, rgba(62, 125, 177, 0.38), rgba(76, 69, 143, 0.26));
+  font-size: 24px;
+  font-weight: 700;
+}
+.share-dialog h2 { margin: 0 0 8px; font-size: 20px; }
+.share-dialog p { margin: 0; color: rgba(221, 233, 245, 0.72); font-size: 13px; line-height: 1.75; }
+.share-dialog__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.share-action {
+  min-height: 42px;
+  border: 1px solid rgba(190, 218, 240, 0.2);
+  border-radius: 12px;
+  color: #eaf3fb;
+  background: rgba(255, 255, 255, 0.06);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.share-action:hover { transform: translateY(-1px); border-color: var(--line-bright); }
+.share-action--primary {
+  border-color: rgba(129, 187, 224, 0.4);
+  background: linear-gradient(125deg, rgba(40, 112, 165, 0.72), rgba(70, 85, 151, 0.68));
+}
+

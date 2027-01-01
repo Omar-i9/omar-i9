@@ -1,0 +1,38 @@
+/* Interactive capability chips (click/hover previews that capability's description!) */
+.capability-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cap-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(205, 224, 239, 0.16);
+  background: rgba(255, 255, 255, 0.035);
+  color: rgba(220, 233, 245, 0.8);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+.cap-pill:hover { transform: translateY(-1px); color: #fff; border-color: rgba(139, 220, 242, 0.38); }
+.cap-pill.is-active {
+  color: #f4fbff;
+  border-color: rgba(139, 220, 242, 0.55);
+  background: rgba(68, 156, 198, 0.22);
+}
+.capability-caption {
+  min-height: 44px;
+  margin: -4px 0 0;
+  padding: 10px 14px;
+  border-inline-start: 2px solid var(--cyan);
+  background: rgba(139, 220, 242, 0.055);
+  border-radius: 4px 12px 12px 4px;
+  color: #d6e4f0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  transition: opacity 0.22s ease;
+}
+html[dir="ltr"] .capability-caption { border-radius: 12px 4px 4px 12px; }
+

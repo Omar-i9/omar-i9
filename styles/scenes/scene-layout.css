@@ -1,0 +1,48 @@
+/* Scenes */
+.story { position: relative; z-index: 1; }
+.scene {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  padding: clamp(74px, 9vh, 108px) clamp(16px, 4vw, 32px);
+  place-items: center;
+  scroll-snap-align: center;
+  isolation: isolate;
+  opacity: var(--scene-focus, 1);
+  transform: scale(var(--scene-scale, 1)) translate3d(0, var(--scene-shift, 0px), 0);
+  transition: opacity 0.2s ease-out, transform 0.22s ease-out;
+}
+.page-container { width: min(100%, 1100px); margin-inline: auto; }
+.scene-inner {
+  display: flex;
+  min-height: min(490px, 72svh);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+.scene-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.scene-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  opacity: 0.85;
+  direction: ltr;
+}
+.scene h2 {
+  margin: 0;
+  color: rgba(245, 249, 253, 0.96);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+

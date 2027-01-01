@@ -1,0 +1,7 @@
+@media (max-width: 400px) {
+  .social-grid { gap: 7px; }
+  .glass-card { padding: 8px; gap: 7px; }
+  .gaming-grid { grid-template-columns: 1fr; }
+  .showcase-actions { flex-direction: column; }
+}
+

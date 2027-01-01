@@ -1,0 +1,28 @@
+@media (max-width: 780px) {
+  .scene { min-height: 100svh; padding: 72px 14px 58px; scroll-snap-align: start; }
+  .scene-rail { display: none; }
+  .aurora-ribbons { inset: -24% -38%; filter: blur(24px); opacity: 0.78; }
+  .aurora-pointer { opacity: 0.2; }
+
+  .portrait-stage { width: 168px; height: 168px; }
+  .portrait-wrap { width: 156px; height: 156px; }
+  .radar-ring--inner { width: 236px; height: 236px; }
+  .radar-ring--outer { width: 312px; height: 312px; }
+  .radar-pulse { width: 190px; height: 190px; }
+
+  .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .gaming-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .glass-card { min-height: 68px; padding: 10px; gap: 9px; border-radius: 15px; }
+  .card-icon { width: 36px; height: 36px; flex-basis: 36px; border-radius: 11px; }
+  .card-icon img { width: 22px; height: 22px; }
+  .card-copy strong { font-size: 12px; }
+  .card-copy small { font-size: 9.5px; }
+  .card-mark { width: 20px; height: 20px; font-size: 12px; }
+
+  .project-tab { padding: 8px 14px; font-size: 11.5px; }
+  .showcase-actions .project-btn { flex: 1 1 130px; min-height: 42px; padding-inline: 12px; font-size: 12px; }
+
+  .contact-content { min-height: 58svh; }
+  .site-footer { margin-top: 30px; }
+}
+

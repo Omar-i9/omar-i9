@@ -1,0 +1,33 @@
+.showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+.project-btn {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border: 1px solid rgba(145, 207, 230, 0.26);
+  border-radius: 999px;
+  color: #e7f2f8;
+  background: rgba(83, 151, 182, 0.11);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.24s var(--ease-fluid), border-color 0.22s ease, background 0.22s ease;
+}
+.project-btn--primary {
+  border-color: rgba(138, 193, 230, 0.48);
+  color: #f5fbff;
+  background: linear-gradient(125deg, rgba(40, 112, 165, 0.78), rgba(70, 85, 151, 0.72));
+  box-shadow: 0 10px 26px rgba(29, 93, 141, 0.22);
+}
+.project-btn:hover { transform: translateY(-2px); border-color: rgba(145, 207, 230, 0.58); }
+.project-btn[aria-disabled="true"] { opacity: 0.6; cursor: default; pointer-events: none; }
+

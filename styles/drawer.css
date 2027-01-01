@@ -1,0 +1,4 @@
+/* Compatibility entry point: original sections in their original cascade order. */
+@import './drawer/project-drawer.css';
+@import './drawer/share-dialog.css';
+@import './drawer/toast.css';

@@ -1,0 +1,54 @@
+/* Unconventional Modern Projects Spotlight Stage (supports 2-3 projects seamlessly) */
+.projects-stage {
+  width: min(100%, 960px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+/* Floating segmented project selector rail */
+.project-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(210, 230, 248, 0.14);
+  background: rgba(6, 12, 22, 0.52);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+.project-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(208, 224, 240, 0.68);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.28s ease, background 0.3s var(--ease-fluid), box-shadow 0.3s ease;
+}
+.project-tab:hover { color: var(--ink); }
+.project-tab.is-active {
+  color: #f4f9ff;
+  background: linear-gradient(125deg, rgba(46, 130, 178, 0.42), rgba(96, 78, 172, 0.36));
+  box-shadow: 0 0 0 1px rgba(139, 220, 242, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.project-tab-idx {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+  direction: ltr;
+}
+

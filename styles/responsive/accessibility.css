@@ -1,0 +1,14 @@
+@media (pointer: coarse) {
+  .glass-card:hover, .project-btn:hover, .utility-button:hover, .footer-socials a:hover, .cap-pill:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; scroll-snap-type: none; }
+  .aurora-image, .aurora-ribbons span, .aurora-wash, .radar-ring, .radar-pulse {
+    animation: none !important;
+  }
+  .aurora-pointer { display: none; }
+  .scene { opacity: 1 !important; transform: none !important; }
+}

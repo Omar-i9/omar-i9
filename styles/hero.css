@@ -1,0 +1,176 @@
+.hero-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.identity-free {
+  --card-shift-x: 0px;
+  --card-shift-y: 0px;
+  --card-rotate-x: 0deg;
+  --card-rotate-y: 0deg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  transform: translate3d(var(--card-shift-x), var(--card-shift-y), 0) rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y));
+  transform-style: preserve-3d;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Portrait Stage — radars are centered precisely on the portrait! */
+.portrait-stage {
+  position: relative;
+  display: grid;
+  width: 196px;
+  height: 196px;
+  place-items: center;
+}
+
+/* Softly blurred orbital radars centered on the portrait */
+.radar-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(1.1px);
+  transform: translate(-50%, -50%);
+}
+.radar-ring--inner {
+  width: 282px;
+  height: 282px;
+  border: 1px solid rgba(139, 220, 242, 0.14);
+  animation: radar-spin 26s linear infinite;
+}
+.radar-ring--inner::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 268deg, rgba(139, 220, 242, 0.32) 338deg, rgba(139, 220, 242, 0.78) 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+}
+.radar-ring--inner::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 18px 4px rgba(139, 220, 242, 0.75);
+}
+
+.radar-ring--outer {
+  width: 378px;
+  height: 378px;
+  border: 1px dashed rgba(166, 139, 233, 0.15);
+  filter: blur(1.5px);
+  animation: radar-spin-rev 44s linear infinite;
+}
+.radar-ring--outer::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(from 130deg, transparent 0deg, transparent 298deg, rgba(166, 139, 233, 0.28) 342deg, rgba(166, 139, 233, 0.72) 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+}
+.radar-ring--outer::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 16px 3px rgba(166, 139, 233, 0.68);
+}
+
+.radar-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(139, 220, 242, 0.18);
+  filter: blur(2px);
+  pointer-events: none;
+  opacity: 0;
+  animation: radar-ping 6.4s ease-out infinite;
+}
+
+@keyframes radar-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes radar-spin-rev {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+@keyframes radar-ping {
+  0% { transform: translate(-50%, -50%) scale(0.86); opacity: 0.45; }
+  85%, 100% { transform: translate(-50%, -50%) scale(1.78); opacity: 0; }
+}
+
+.portrait-wrap {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 184px;
+  height: 184px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(196, 228, 248, 0.36);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, rgba(84, 174, 218, 0.28), rgba(8, 14, 25, 0.88));
+  box-shadow:
+    0 0 60px rgba(64, 162, 206, 0.24),
+    0 18px 46px rgba(0, 0, 0, 0.42),
+    inset 0 1px rgba(255, 255, 255, 0.14);
+}
+.portrait-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.portrait-fallback {
+  font-size: 68px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #f3f7fb, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-name {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: #f6f9fd;
+  font-size: clamp(38px, 6vw, 54px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.07em;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.55), 0 0 28px rgba(139, 220, 242, 0.18);
+}
+
+/* Keep hero-only orbital motion idle while another scene is active. */
+body:not([data-scene="identity"]) .radar-ring,
+body:not([data-scene="identity"]) .radar-pulse {
+  animation-play-state: paused;
+}

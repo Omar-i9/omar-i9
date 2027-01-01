@@ -1,0 +1,22 @@
+/* Smooth in-place reveal & language morph transition */
+.morph-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.32s var(--ease-fluid), transform 0.34s var(--ease-fluid);
+}
+.morph-item.is-lang-out {
+  opacity: 0 !important;
+  transform: translate3d(0, 6px, 0) scale(0.985) !important;
+  transition-duration: 0.22s !important;
+}
+
+/* Scene entrance reveal */
+.scene [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.42s var(--ease-fluid), transform 0.44s var(--ease-fluid);
+}
+.scene.is-inview [data-reveal] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}

@@ -1,0 +1,18 @@
+.aurora-pointer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.65;
+  background: radial-gradient(560px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(120, 208, 240, 0.12), transparent 70%);
+  transition: opacity 0.4s ease;
+}
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 48%, transparent 28%, rgba(1, 3, 8, 0.22) 80%, rgba(1, 3, 8, 0.52) 100%);
+}
+
+body[data-scene="social"] .aurora-wash { filter: hue-rotate(-10deg); }
+body[data-scene="gaming"] .aurora-wash { filter: hue-rotate(9deg); }
+body[data-scene="projects"] .aurora-wash { filter: hue-rotate(18deg); }
+body[data-scene="contact"] .aurora-wash { filter: hue-rotate(24deg); }
+

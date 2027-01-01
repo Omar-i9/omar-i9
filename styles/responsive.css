@@ -1,0 +1,6 @@
+/* Responsive entry point. Mobile layout declarations remain isolated. */
+@import './responsive/base-layout.css';
+@import './responsive/mobile-layout.css';
+@import './responsive/compact-projects.css';
+@import './responsive/accessibility.css';
+@import './responsive/mobile-safety.css';
